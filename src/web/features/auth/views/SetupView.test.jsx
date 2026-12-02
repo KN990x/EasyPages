@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import i18n from '../../../shared/i18n';
 import { EasyPagesApiError } from '../../../../api/client/easyPagesApi.js';
 import SetupView from './SetupView';
+import { USERNAME_CHARSET_PATTERN } from '../../../../shared/authPolicy.js';
 
 const fill = ({ password = 'a-password', repeat = password, username = 'admin' } = {}) => {
   fireEvent.change(screen.getByLabelText('Username'), { target: { value: username } });
@@ -51,7 +52,9 @@ describe('SetupView', () => {
     const username = screen.getByLabelText('Username');
     expect(username).toHaveAttribute('minlength', '3');
     expect(username).toHaveAttribute('maxlength', '64');
-    expect(username).toHaveAttribute('pattern', '[A-Za-z0-9._@+-]+');
+    expect(username).toHaveAttribute('pattern', USERNAME_CHARSET_PATTERN);
+    // Browsers compile `pattern` with the v flag, where an unescaped trailing hyphen is invalid.
+    expect(() => new RegExp(USERNAME_CHARSET_PATTERN, 'v')).not.toThrow();
     expect(screen.getByLabelText('Password')).toHaveAttribute('minlength', '8');
   });
 
