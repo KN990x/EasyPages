@@ -2,6 +2,11 @@
   <img src="./public/logo.svg" alt="EasyPages" width="200"/>
 </p>
 
+> [!IMPORTANT]
+> **Archived on 2026-12-02.** EasyPages is no longer maintained: no new releases, fixes or support. The code, the releases and the image `ghcr.io/kn990x/easypages:2.2.2` stay available. Project page: [kn990x.dev/en/projects/easypages](https://kn990x.dev/en/projects/easypages/) · Docs: [English](docs/en.md)
+>
+> **Archivado el 2026-12-02.** EasyPages ya no se mantiene: sin releases, arreglos ni soporte. El código, las releases y la imagen `ghcr.io/kn990x/easypages:2.2.2` siguen disponibles. Ficha: [kn990x.dev/es/projects/easypages](https://kn990x.dev/es/projects/easypages/) · Documentación: [español](docs/es.md)
+
 <div align="center">
   <h3>
     <a href="#english">English</a> | <a href="#español">Español</a>
